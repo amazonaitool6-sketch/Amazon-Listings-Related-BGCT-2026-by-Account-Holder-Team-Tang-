@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Elements Deep Dive Guide — Tanglish Version</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #E4EAF2; color: #191A2E; }
+  .page { max-width: 1440px; margin: 30px auto; padding: 0 20px; }
+
+  .section-title, .sec-hdr { background: #191A2E !important; color: white; text-align: center;
+    padding: 15px 20px 10px; border-radius: 12px 12px 0 0; margin-top: 44px; }
+  .section-title h1, .sec-hdr h1 { font-size: 20px; }
+  .section-sub, .sec-sub { background: #0F3460 !important; color: #A8C4E0; text-align: center;
+    padding: 8px 20px; border-radius: 0 0 12px 12px; font-size: 13px; margin-bottom: 16px; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 8px; border-radius: 10px;
+    overflow: hidden; box-shadow: 0 3px 12px rgba(15,52,96,0.18); }
+  th { background: #191A2E !important; color: white; padding: 11px 12px; font-size: 12px; text-align: center; }
+  td { padding: 9px 11px; font-size: 11.5px; vertical-align: top;
+    border-bottom: 1px solid #C8D6E5; border-right: 1px solid #DDE5EF; }
+  tr:last-child td { border-bottom: none; }
+
+  .footer-tip, .footer-warn, .footer { background: #0F3460; color: #A8C4E0; text-align: center;
+    padding: 10px 16px; border-radius: 10px; font-size: 12px; margin-top: 6px; margin-bottom: 44px; }
+
+  .formula-bar, .formula { display: flex; border-radius: 10px; overflow: hidden; margin: 10px 0 6px;
+    box-shadow: 0 2px 8px rgba(15,52,96,0.2); }
+  .formula-label, .f-lbl { background: #191A2E; color: #A8C4E0; font-weight: bold;
+    padding: 10px 16px; font-size: 13px; white-space: nowrap; }
+  .formula-val, .f-val { flex: 1; background: #0F3460; padding: 10px 16px; color: white;
+    font-size: 13px; font-weight: bold; }
+
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-weight: bold; font-size: 11px; color: white; }
+  .b-orange{background:#E8630A} .b-red{background:#C0392B} .b-purple{background:#6C3483}
+  .b-green{background:#1A7A4A} .b-blue{background:#1A5276} .b-teal{background:#0E6655}
+  .b-gold{background:#B7770D}
+
+  .r-orange{background:#FEF5E7} .r-red{background:#FDEDEC} .r-purple{background:#F4ECF7}
+  .r-green{background:#EAFAF1}  .r-blue{background:#EBF5FB}  .r-teal{background:#E8F8F5}
+  .r-gold{background:#FEF9E7}   .r-gray{background:#F4F6F9}  .r-coral{background:#FEF0E7}
+
+  .avoid-what{color:#922B21;font-weight:bold;font-size:11.5px}
+  .ex{color:#2C3E50;font-style:italic;font-size:11px;line-height:1.6}
+  .num{font-size:22px;font-weight:bold;text-align:center}
+  .lbl, .label{font-weight:bold;text-align:center;font-size:12px;line-height:1.5}
+  .dodo{font-size:11px;line-height:1.7}
+
+  @media print {
+    body{background:white} .page{max-width:100%;margin:0;padding:8px}
+    table{page-break-inside:avoid}
+    .section-title,.sec-hdr{page-break-before:always;margin-top:0}
+    .footer-tip,.footer-warn,.footer{margin-bottom:16px}
+  }
+</style>
+</head>
+<body><div class="page">
+
+<!-- ═══ TITLE ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>📌 Amazon Title — Complete Deep Dive: Oru Title-la Enna Enna Irukkanum nu Paakalaam</h1></div>
+<div class="sec-sub" style="background:#0F3460">Title-than da unga #1 ranking and conversion factor. Customer 3 seconds-la decide pannitaan — correct-a podu, waste pannatha.</div>
+<table>
+<thead style="background:#191A2E"><tr>
+  <th style="width:4%">POSITION</th><th style="width:8%">COMPONENT</th><th style="width:17%">ENNA PODA VENDUM</th>
+  <th style="width:12%">KEYWORD TYPE</th><th style="width:8%">CHAR GUIDE</th><th style="width:26%">LIVE EXAMPLE</th><th style="width:25%">SEIYANUM ✅ & SEIYAKOODATHU ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange">
+  <td class="num" style="color:#FF6B35">1</td>
+  <td class="lbl" style="color:#FF6B35">BRAND NAME</td>
+  <td>Unga brand name-a always mudhalla podu. Amazon policy padikku brand-registered sellers-ku idu mandatory. Naaluku naaluku brand recognition build aagum.</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">Brand Name Mattum<br>(Keyword mix pannatha)</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">1–30 chars<br>Brand mattum</td>
+  <td class="ex">AquaFlow | NovaSport | ZenHome</td>
+  <td class="dodo">✅ Registered brand name exact-a podu<br>✅ Properly capitalize panu<br>❌ Inga keywords podatha<br>❌ Full caps brand venam<br>❌ Tagline inga venam</td>
+</tr>
+<tr class="r-red">
+  <td class="num" style="color:#E74C3C">2</td>
+  <td class="lbl" style="color:#E74C3C">PRIMARY KEYWORD</td>
+  <td>Single highest-volume keyword-a brand name kku aprom udane podu — maximum SEO weight kedaikum. Customers most often search panra word idu thaan.</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">Primary Keyword<br>(Highest search volume,<br>most relevant)</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">15–40 chars<br>Core product term</td>
+  <td class="ex">Stainless Steel Water Bottle | Yoga Mat Non Slip | Wireless Earbuds</td>
+  <td class="dodo">✅ Highest volume keyword podu<br>✅ Exact match preferred<br>✅ Brand name kku right after podu<br>❌ Keyword stuffing pannatha<br>❌ Repeat pannatha<br>❌ Competitor brand name venam</td>
+</tr>
+<tr class="r-blue">
+  <td class="num" style="color:#2980B9">3</td>
+  <td class="lbl" style="color:#2980B9">KEY FEATURE / USP</td>
+  <td>Unga product-oda most important differentiating feature. Short-a, factual-a vachu podu. Customer unga product-a competition-a vida choose panra karanam idu thaan.</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">Attribute Keywords<br>(material, feature,<br>technology)</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">10–30 chars<br>One strong feature</td>
+  <td class="ex">Double Wall Insulated | Extra Thick 6mm | Active Noise Cancelling</td>
+  <td class="dodo">✅ Most unique feature podu<br>✅ Attribute keywords use panu<br>✅ Factual-a, verifiable-a irukkanum<br>❌ 'Amazing' maari vague words venam<br>❌ 3+ features stack pannatha<br>❌ Subjective claims venam</td>
+</tr>
+<tr class="r-purple">
+  <td class="num" style="color:#9B59B6">4</td>
+  <td class="lbl" style="color:#9B59B6">SIZE / QTY / VARIANT</td>
+  <td>Specific size, volume, count, or color — antha ASIN-ku match aana details podu. Size or quantity filter pannra customers-ku idu critical-a irukkum.</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">Specification Keywords<br>(size, capacity,<br>count, color)</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">8–20 chars<br>Specific variant</td>
+  <td class="ex">1 Litre | Pack of 3 | 32oz | Large | Black</td>
+  <td class="dodo">✅ This ASIN-ku exact size/qty podu<br>✅ Standard units use panu<br>✅ Box-la irukkathoda match pannanum<br>❌ Multiple sizes list pannatha<br>❌ Approximate ranges venam<br>❌ Relevant illa-na color venam</td>
+</tr>
+<tr class="r-green">
+  <td class="num" style="color:#1E8449">5</td>
+  <td class="lbl" style="color:#1E8449">USE-CASE / AUDIENCE</td>
+  <td>Character space irundha, primary use-case or target audience add panu. Long-tail search intent capture aagum, customers self-identify panni unga product-a choose panuvanga.</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">Use-case Keywords<br>Audience Keywords<br>(for gym, for kids...)</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">10–25 chars<br>Space iruntha podu</td>
+  <td class="ex">For Gym and Office | For Kids School | For Travel</td>
+  <td class="dodo">✅ Most relevant use-case podu<br>✅ Clear target audience iruntha add panu<br>✅ Space iruntha mattum podu<br>❌ Space tight-a iruntha force pannatha<br>❌ 'For everyone' maari generic venam<br>❌ Multiple uses list pannatha</td>
+</tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#FF6B35">📐 TITLE FORMULA:</div><div class="f-val" style="background:#0F3460">[Brand Name] + [Primary Keyword] + [Key Feature] + [Size/Qty] + [Use-case — space iruntha]</div></div>
+<div class="footer" style="background:#0F3460">💡 Char Limit: Most categories-la 150–200 characters allow panuvanga. Unga specific category limit-ku Seller Central check panu. Always priority: Brand → Primary KW → Feature → Size → Use-case. Primary keyword position-a vera ethukkaagavum sacrifice pannatha da.</div>
+
+<!-- ═══ 7 IMAGES ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>🖼️ Amazon Listing Images — Complete Deep Dive: 7 Images Eppadi Irukkanum nu Paakalaam</h1></div>
+<div class="sec-sub" style="background:#0F3460">Images-than da unga silent salesperson. 93% customers visuals-a paartu thaan purchase decision edukkuvanga. Every image slot-ku oru specific job irukku — 7 images-ayum strategically use panu.</div>
+<table>
+<thead style="background:#191A2E"><tr>
+  <th style="width:4%">IMG #</th>
+  <th style="width:10%">IMAGE PERU</th>
+  <th style="width:17%">ENNA KAATANUM</th>
+  <th style="width:10%">BACKGROUND</th>
+  <th style="width:10%">SIZE / SPEC</th>
+  <th style="width:26%">LIVE EXAMPLE</th>
+  <th style="width:23%">SEIYANUM ✅ & SEIYAKOODATHU ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange">
+  <td class="num" style="color:#FF6B35">1</td>
+  <td class="lbl" style="color:#FF6B35">MAIN IMAGE<br>(Hero Shot)</td>
+  <td>Product mattum, full frame-la, props venam, text venam, logo venam. Idu Amazon strict policy image da. Box-la irukkatha exactly kaatanum. Customer-oda first impression — clarity everything.</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">Pure White<br>#FFFFFF<br>Mandatory</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">Min 1000x1000px<br>Product 85%<br>frame fill pannanum</td>
+  <td class="ex">Pure white background-la clean stainless steel water bottle center-la. Shadow venam, text venam, props venam. Lid on. Cap to base full bottle visible-a irukkanum.</td>
+  <td class="dodo">✅ Pure white background mattum<br>✅ Product 85% frame fill pannanum<br>✅ Highest resolution use panu<br>❌ Text or graphics venam<br>❌ Lifestyle props venam<br>❌ Watermark or logo venam</td>
+</tr>
+<tr class="r-red">
+  <td class="num" style="color:#E74C3C">2</td>
+  <td class="lbl" style="color:#E74C3C">INFOGRAPHIC<br>(Feature Callouts)</td>
+  <td>Product-oda top 4–5 features-a text callouts-la kaatu. Specific parts-a point pannra arrows or lines use panu. Most informative image idu — customers bullets padikka munaadi ithay paapanga. Key specs inga pack panu.</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">White or<br>Light Grey<br>#F5F5F5</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">1500x1500px<br>Bold readable<br>font min 30pt</td>
+  <td class="ex">Bottle-la 5 callout lines: → Double Wall Vacuum Insulated → BPA-Free 304 Stainless Steel → Leak-Proof Dual Lock Lid → Keeps Cold 24hrs / Hot 12hrs → Wide Mouth — Easy Fill & Clean</td>
+  <td class="dodo">✅ Max 5 callouts — clean layout<br>✅ Bold, readable font size<br>✅ Product parts-a arrows point pannanum<br>❌ 5-a vida more callouts venam<br>❌ Cluttered text blocks venam<br>❌ Colored background distractions venam</td>
+</tr>
+<tr class="r-blue">
+  <td class="num" style="color:#2980B9">3</td>
+  <td class="lbl" style="color:#2980B9">LIFESTYLE<br>IMAGE #1</td>
+  <td>Target audience real-world-la product use panrathai kaatu. Primary use-case scenario show panu. Customer antha image-la themselves-a paakanum. Emotion and aspiration thaan specs-a vida more clicks drive pannum.</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">Natural Scene<br>Gym / Office /<br>Outdoor</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">1500x1500px<br>Natural lighting<br>High resolution</td>
+  <td class="ex">Gym-la fitness enthusiast, AquaFlow bottle hand-la sets nadula. Background-la weights rack. Natural, authentic feel. Product clearly visible and prominent-a irukkanum frame-la.</td>
+  <td class="dodo">✅ Real person, authentic scene<br>✅ Product frame-la prominent-a irukkanum<br>✅ Target audience represent pannanum<br>❌ Overly staged stock photo feel venam<br>❌ Cluttered backgrounds venam<br>❌ Product too small-a irukkakoodathu</td>
+</tr>
+<tr class="r-purple">
+  <td class="num" style="color:#9B59B6">4</td>
+  <td class="lbl" style="color:#9B59B6">SIZE / SCALE<br>COMPARISON</td>
+  <td>Exact dimensions, capacity, or size — common object-oda compare panni kaatu (hand, desk, bag). Size confusion eliminate aagum — returns-oda top reason idu thaan. Weight and capacity text overlay-la podu.</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">White or<br>Minimal Clean<br>Background</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">1500x1500px<br>Dimension lines<br>clearly readable</td>
+  <td class="ex">Real-world size kaata hand-la bottle. Dimension overlay: Height 28cm | Diameter 7.5cm | Capacity 1 Litre | Weight 350g. Standard cup holder-la fits aaguthu nu kaatu.</td>
+  <td class="dodo">✅ Real hand or common object for scale<br>✅ Exact measurements text overlay-la<br>✅ Bag/cup holder-la fits kaatu<br>❌ Misleading size angles venam<br>❌ Weight and capacity skip pannatha<br>❌ Cluttered measurement lines venam</td>
+</tr>
+<tr class="r-green">
+  <td class="num" style="color:#1E8449">5</td>
+  <td class="lbl" style="color:#1E8449">FEATURE<br>CLOSE-UP</td>
+  <td>Most important single feature-oda macro/close-up shot. Lid mechanism, material texture, seal — unga #1 USP whatever irukkutho, zoom in panni visually prove panu. Trust details-la thaan build aagum.</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">White or<br>Contrasting<br>Solid Color</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">1500x1500px<br>Macro shot<br>Sharp focus</td>
+  <td class="ex">Dual-lock lid mechanism-oda extreme close-up — two-click safety lock visible. Small text overlay: "Zero Leak Dual-Lock System — Click. Lock. Go." Food-grade silicone seal visible-a irukkanum.</td>
+  <td class="dodo">✅ Key feature-la sharpest focus<br>✅ Short text overlay explain panu<br>✅ Quality and craftsmanship kaatu<br>❌ Blurry macro shots venam<br>❌ Minor features inga venam<br>❌ Dark or unclear lighting venam</td>
+</tr>
+<tr class="r-teal">
+  <td class="num" style="color:#1ABC9C">6</td>
+  <td class="lbl" style="color:#1ABC9C">LIFESTYLE<br>IMAGE #2<br>+ USE-CASE</td>
+  <td>Different use-case or audience segment-a cover panna second lifestyle shot. Image 3-la gym kaatinaa, inga office or travel kaatu. Audience reach expand aagum. Gifting angle inga well work aagum.</td>
+  <td style="text-align:center;color:#1ABC9C;font-weight:bold">Natural Scene<br>Office / Travel /<br>Outdoor</td>
+  <td style="text-align:center;color:#1ABC9C;font-weight:bold">1500x1500px<br>Image 3-a vida<br>different scene</td>
+  <td class="ex">Clean office desk-la working professional, laptop-oda pakathula AquaFlow bottle. Soft natural window light. Minimal, premium feel. Optional text: "From Gym to Boardroom — Built for Both."</td>
+  <td class="dodo">✅ Image 3-a vida different scenario<br>✅ Different audience possible-na kaatu<br>✅ Optional short lifestyle headline<br>❌ Image 3-oda same scene repeat venam<br>❌ Busy or distracting backgrounds venam<br>❌ Product prominent-a irukkanum</td>
+</tr>
+<tr class="r-gold">
+  <td class="num" style="color:#F39C12">7</td>
+  <td class="lbl" style="color:#F39C12">IN-BOX CONTENTS<br>+ WARRANTY</td>
+  <td>Box-la irukkatha ellathayum flat-lay-la kaatu. Post-purchase disappointment eliminate aagum, returns kurayum. Warranty badge and support promise text overlay-la podu. Most trust-building closing image idu.</td>
+  <td style="text-align:center;color:#F39C12;font-weight:bold">White or<br>Light Grey<br>Clean Flat-lay</td>
+  <td style="text-align:center;color:#F39C12;font-weight:bold">1500x1500px<br>All items clearly<br>visible + labeled</td>
+  <td class="ex">Flat-lay: 1x AquaFlow Bottle | 2x Lids (Straw + Wide Mouth) | 1x Cleaning Brush | 1x Carry Bag | 1x Warranty Card. Text overlay: "Lifetime Warranty — 30-Day Money Back Guarantee."</td>
+  <td class="dodo">✅ Every box item visible and labeled<br>✅ Warranty badge overlay-la podu<br>✅ Clean flat-lay arrangement<br>❌ Box contents miss pannatha<br>❌ Messy or random arrangement venam<br>❌ Warranty mention skip pannatha</td>
+</tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#FF6B35">📐 IMAGE SEQUENCE:</div><div class="f-val" style="background:#0F3460">Main Hero → Infographic → Lifestyle #1 → Size/Scale → Feature Close-up → Lifestyle #2 → In-Box Contents</div></div>
+<div class="footer" style="background:#0F3460">💡 Pro Tips: All images minimum 1000x1000px — itha vida kurachanna zoom feature activate aagaathu. Best quality-ku 1500x1500px use panu. JPEG format preferred. Publish panra munaadi mobile-la preview panu — 70%+ customers phone-la shop pannuvanga. Image 2 (Infographic) main image kku aprom most attention kedaikkum — waste pannatha da!</div>
+
+<!-- ═══ BULLET POINTS ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>🎯 Amazon Bullet Points (1 to 5) — Complete Breakdown: Onnu Onnu Enna Cover Pannanum</h1></div>
+<div class="sec-sub" style="background:#0F3460">Every bullet-ku oru clear purpose irukkanum — formula use panu, keywords naturally include panu, customer-kitta directly pesuraa maari write panu. 🔥</div>
+<table>
+<thead style="background:#191A2E"><tr>
+  <th style="width:4%">BULLET #</th><th style="width:10%">HOOK (ALL CAPS)</th><th style="width:18%">ENNA COVER PANNANUM</th>
+  <th style="width:12%">KEYWORD TYPE</th><th style="width:18%">STRUCTURE / FORMAT</th><th style="width:28%">LIVE EXAMPLE</th><th style="width:10%">LIMIT</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange">
+  <td class="num" style="color:#FF6B35">1</td>
+  <td class="lbl" style="color:#FF6B35">MAIN USP /<br>KEY BENEFIT</td>
+  <td>Unga product-oda single most important benefit-a lead panu. Customer-oda core question answer panu: <strong>"Yen itha vanganum?"</strong> Primary keyword inga naturally varanam.</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">Primary Keyword<br>(Highest volume)<br>Inga varanam</td>
+  <td class="dodo">ALL CAPS HOOK — Benefit state panu + Primary keyword naturally include panu + Possible-na quantify panu (2x faster, 30% stronger)</td>
+  <td class="ex">LEAK-PROOF GUARANTEE — Our double-lock lid ensures zero spills, keeping your bag and belongings safe. Perfect stainless steel water bottle for daily use.</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+<tr class="r-red">
+  <td class="num" style="color:#E74C3C">2</td>
+  <td class="lbl" style="color:#E74C3C">MATERIAL /<br>BUILD QUALITY</td>
+  <td>Material safety, durability, certifications address panu. BPA free, food grade, rust resistant — <strong>ith bullet customer trust build pannudu.</strong> Health and safety concerns directly resolve pannanum.</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">Attribute Keywords<br>(material, safety,<br>certifications)</td>
+  <td class="dodo">ALL CAPS HOOK — Material name + Safety certification + Durability claim + Customer health or daily use-ku yen matter aaguthu</td>
+  <td class="ex">FOOD-GRADE STAINLESS STEEL — Made with premium 304 stainless steel. BPA-free and rust-resistant. No metallic taste, 100% safe for hot and cold beverages.</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+<tr class="r-blue">
+  <td class="num" style="color:#2980B9">3</td>
+  <td class="lbl" style="color:#2980B9">SIZE / SPECS /<br>COMPATIBILITY</td>
+  <td>Exact dimensions, weight, capacity, available colors, compatibility — ellathayum podu. <strong>Specs thaan purchase decisions drive pannum</strong> — all doubt eliminate pannanum. Package contents-um inga list pannalaam.</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">Secondary Keywords<br>(size, dimensions,<br>specifications)</td>
+  <td class="dodo">ALL CAPS HOOK — Exact size/capacity + Weight + Compatibility details + Available variants or colors</td>
+  <td class="ex">PERFECT 1-LITRE CAPACITY — 32oz wide-mouth bottle fits standard car cup holders. Lightweight at 350g. Available in 6 colors. Fits gym bags, backpacks, and laptop bags.</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+<tr class="r-purple">
+  <td class="num" style="color:#9B59B6">4</td>
+  <td class="lbl" style="color:#9B59B6">USE-CASE /<br>AUDIENCE</td>
+  <td>Yaar use panranga, eppadi, eppovo — describe panu. Scenarios cover panu: gym, office, travel, kids, gift. <strong>Use-case and audience keywords</strong> inga perfectly fit aagum. Gifting angle unga reach expand pannum.</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">Use-case Keywords<br>Audience Keywords<br>(gym, kids, office,<br>gift for...)</td>
+  <td class="dodo">ALL CAPS HOOK — Primary use-case + Target audience + Occasions or activities + Gifting potential</td>
+  <td class="ex">IDEAL FOR GYM, OFFICE AND TRAVEL — Perfect for fitness enthusiasts, students, and working professionals. A great gift for men and women. TSA-approved and flight-friendly.</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+<tr class="r-green">
+  <td class="num" style="color:#1E8449">5</td>
+  <td class="lbl" style="color:#1E8449">WARRANTY /<br>TRUST + IN BOX</td>
+  <td>Warranty period, complete box contents, customer support, money-back guarantee — ellathayum cover panu. <strong>Ith bullet last-minute hesitation resolve pannudu</strong> — idu most conversion-critical bullet da.</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">Brand Trust Terms<br>Warranty Terms<br>Closing Long-tail KW</td>
+  <td class="dodo">ALL CAPS HOOK — Warranty period + Complete box contents + Customer support commitment + Satisfaction guarantee</td>
+  <td class="ex">LIFETIME WARRANTY + COMPLETE KIT — Includes 1 bottle, 2 lids (straw + wide mouth), 1 cleaning brush, and carry bag. 24/7 customer support. 30-day money-back guarantee.</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+</tbody></table>
+<div class="footer" style="background:#0F3460">💡 Golden Formula: ALL CAPS HOOK — Benefit/Feature + Natural keyword + Clear customer value. 250 characters-ku keezhay vachu podu — mobile-la adhukku mela text cut aaguthu! Bullets 1 and 2 most attention kedaikkum — every word count pannanum da.</div>
+
+<!-- ═══ DESCRIPTION ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>📝 Amazon Description — Complete Deep Dive: Structure & Strategy Paakalaam</h1></div>
+<div class="sec-sub" style="background:#0F3460">Description-na unga storytelling space da. 2000 characters-la undecided customer-a convert pannanum — every word-um purpose-oda podu.</div>
+<table>
+<thead style="background:#1E8449"><tr>
+  <th style="width:4%">SEC #</th><th style="width:9%">SECTION PERU</th><th style="width:16%">ENNA EZHUTHANAM</th>
+  <th style="width:12%">KEYWORD TYPE</th><th style="width:8%">CHAR GUIDE</th><th style="width:27%">LIVE EXAMPLE</th><th style="width:24%">SEIYANUM ✅ & SEIYAKOODATHU ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange"><td class="num" style="color:#FF6B35">1</td><td class="lbl" style="color:#FF6B35">PAIN POINT<br>OPENER</td><td>Customer-oda problem-la start panu — unga product-la illa. Avanga feel panra problem-a express panna, avanga reading continue panvanga. One or two powerful sentences hook pannanum.</td><td style="text-align:center;color:#FF6B35;font-weight:bold">Emotional trigger words<br>Problem-based terms</td><td style="text-align:center;color:#FF6B35;font-weight:bold">~150 chars<br>Hook mattum</td><td class="ex">Tired of water bottles that leak in your bag? Frustrated by metallic-tasting drinks? You deserve better.</td><td class="dodo">✅ Real customer pain address panu<br>✅ Emotional, relatable tone<br>✅ Short and punchy<br>❌ Brand-la start pannatha<br>❌ Product features inga venam<br>❌ Keyword stuffing venam</td></tr>
+<tr class="r-red"><td class="num" style="color:#E74C3C">2</td><td class="lbl" style="color:#E74C3C">SOLUTION<br>INTRO</td><td>Unga product-a pain-ku direct answer-a introduce panu. Primary keyword naturally-a product name-la use panu. Problem to solution clearly connect pannanum.</td><td style="text-align:center;color:#E74C3C;font-weight:bold">Primary Keyword<br>+ Brand Name<br>(natural placement)</td><td style="text-align:center;color:#E74C3C;font-weight:bold">~150 chars<br>Product intro</td><td class="ex">Introducing AquaFlow — the premium stainless steel water bottle engineered for zero leaks and pure, clean taste every time.</td><td class="dodo">✅ Natural primary KW use<br>✅ Brand name mention<br>✅ Direct pain → solution link<br>❌ Exaggerated claims venam<br>❌ Features inga list pannatha<br>❌ KW twice repeat pannatha</td></tr>
+<tr class="r-blue"><td class="num" style="color:#2980B9">3</td><td class="lbl" style="color:#2980B9">KEY FEATURES<br>ELABORATED</td><td>Top 3–4 features-a context and benefits-oda expand panu. Just 'BPA free' nu sollaatha — yen matter aaguthu nu explain panu. Secondary and attribute keywords inga naturally varum.</td><td style="text-align:center;color:#2980B9;font-weight:bold">Secondary Keywords<br>Attribute Keywords<br>(material, tech, safety)</td><td style="text-align:center;color:#2980B9;font-weight:bold">~500 chars<br>Core features</td><td class="ex">Crafted from food-grade 304 stainless steel with double-wall vacuum insulation, it keeps drinks cold for 24 hours and hot for 12. The BPA-free lid features a dual-lock mechanism for a guaranteed leak-proof seal.</td><td class="dodo">✅ Feature + benefit format<br>✅ Secondary KW naturally use<br>✅ Specific and factual<br>❌ Vague claims venam<br>❌ Bullet points repeat pannatha<br>❌ Plain description-la HTML venam</td></tr>
+<tr class="r-purple"><td class="num" style="color:#9B59B6">4</td><td class="lbl" style="color:#9B59B6">TARGET AUDIENCE<br>+ USE-CASES</td><td>Exactly yaar use panranga, eppadi, eppovo — describe panu. Vivid lifestyle picture paint panu. Use-case and audience keywords inga seamlessly fit aagum.</td><td style="text-align:center;color:#9B59B6;font-weight:bold">Use-case Keywords<br>Audience Keywords<br>Lifestyle Terms</td><td style="text-align:center;color:#9B59B6;font-weight:bold">~350 chars<br>Audience fit</td><td class="ex">Whether you're hitting the gym at 6am, powering through back-to-back meetings, or exploring trails on the weekend — AquaFlow is built for people who refuse to slow down.</td><td class="dodo">✅ Vivid lifestyle language<br>✅ Multiple use-cases<br>✅ Audience keywords natural-a<br>❌ Too generic-a irukkakoodathu<br>❌ Shipping/delivery info venam<br>❌ Competitor mention venam</td></tr>
+<tr class="r-teal"><td class="num" style="color:#1ABC9C">5</td><td class="lbl" style="color:#1ABC9C">BRAND STORY<br>/ TRUST</td><td>Brief brand story or mission. Ith product yen create pannanga? Unga brand enna stand for? Long-term customer loyalty and emotional connection build aagum.</td><td style="text-align:center;color:#1ABC9C;font-weight:bold">Brand trust terms<br>Mission language</td><td style="text-align:center;color:#1ABC9C;font-weight:bold">~250 chars<br>Brand connection</td><td class="ex">At AquaFlow, we believe hydration should never be a compromise. Every bottle is designed with obsessive attention to quality — because your everyday essentials should work as hard as you do.</td><td class="dodo">✅ Authentic brand voice<br>✅ Emotional connection<br>✅ Naturally trust build pannanum<br>❌ False promises venam<br>❌ Generic-a soundakoodathu<br>❌ External links or URLs venam</td></tr>
+<tr class="r-green"><td class="num" style="color:#1E8449">6</td><td class="lbl" style="color:#1E8449">CALL TO<br>ACTION (CTA)</td><td>Clear, confident call to action-oda close panu. Customer-ku exactly enna seiyanum nu sollu. Value one final time reinforce panu. Strong CTA conversion rates significantly lift pannudu.</td><td style="text-align:center;color:#1E8449;font-weight:bold">Closing Long-tail KW<br>Action Words</td><td style="text-align:center;color:#1E8449;font-weight:bold">~100 chars<br>Strong close</td><td class="ex">Ready to upgrade your hydration? Click 'Add to Cart' and experience the AquaFlow difference today.</td><td class="dodo">✅ Direct action language<br>✅ Closing long-tail KW<br>✅ Confident, positive tone<br>❌ Discount/sale language venam<br>❌ External links venam<br>❌ Beg or oversell pannatha</td></tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#27AE60">📐 DESCRIPTION STRUCTURE:</div><div class="f-val" style="background:#0F3460">Pain Point → Solution Intro → Key Features → Target Audience → Brand Story → Call to Action</div></div>
+<div class="footer" style="background:#0F3460">💡 HTML Tips: Key phrases-ku &lt;b&gt;bold&lt;/b&gt; use panu, readability-ku line breaks podu. Total limit: 2000 characters. A+ Content enable pannirundha, description less visible-a irukkum — but SEO-ku fill pannu. Long-tail keywords inga Amazon index pannudu!</div>
+
+<!-- ═══ BACKEND KEYWORDS ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>⚙️ Backend Keywords — Complete Deep Dive: Every Byte-ayum Maximise Pannalam</h1></div>
+<div class="sec-sub" style="background:#0F3460">250 bytes. Customers-ku visible illa. Massive SEO impact. Every byte-ayum strategically use panu — waste pannakoodathu da.</div>
+<table>
+<thead style="background:#0F3460"><tr>
+  <th style="width:4%">CAT #</th><th style="width:10%">KEYWORD CATEGORY</th><th style="width:16%">ENNA ADD PANNANUM</th>
+  <th style="width:24%">EXAMPLES</th><th style="width:7%">PRIORITY</th><th style="width:7%">BYTE GUIDE</th><th style="width:32%">SEIYANUM ✅ & SEIYAKOODATHU ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-red"><td class="num" style="color:#E74C3C">1</td><td class="lbl" style="color:#E74C3C">MISSPELLINGS<br>& TYPOS</td><td>Customers type panra common misspellings. Amazon auto-correct pannalla — itha miss panna real traffic miss aagum. Primary keyword typos-a first focus panu.</td><td class="ex">waterbottle watter bottel stianless steell yogo mat wirless earbuds bluethooth headphones</td><td style="text-align:center;color:#E74C3C;font-weight:bold">🔴 HIGHEST</td><td style="text-align:center;color:#E74C3C;font-weight:bold">~50 bytes<br>Primary KW typos</td><td class="dodo">✅ Most common misspellings<br>✅ Phonetic variations-um<br>❌ Correct spelling use pannatha<br>❌ Full sentences venam<br>❌ Commas venam</td></tr>
+<tr class="r-orange"><td class="num" style="color:#FF6B35">2</td><td class="lbl" style="color:#FF6B35">SYNONYMS &<br>ALTERNATE NAMES</td><td>Same product-ku customers use panra different words. Sipper, flask, tumbler, canteen — ellam water bottle-thaan — ellathayum capture panu.</td><td class="ex">sipper flask tumbler canteen drinkware vessel thermos jug mug cup carafe</td><td style="text-align:center;color:#FF6B35;font-weight:bold">🔴 HIGH</td><td style="text-align:center;color:#FF6B35;font-weight:bold">~60 bytes<br>All alternate terms</td><td class="dodo">✅ All common alternate names<br>✅ Industry + informal names<br>❌ Title/bullets-la irukkathay repeat pannatha<br>❌ Duplicates venam<br>❌ Irrelevant synonyms venam</td></tr>
+<tr class="r-blue"><td class="num" style="color:#2980B9">3</td><td class="lbl" style="color:#2980B9">REGIONAL &<br>LOCAL TERMS</td><td>Specific regions-la use panra terms. Indian, British, American English — ellam differ pannudu. Regional terms targeted, high-intent traffic drive pannudu.</td><td class="ex">water jug drinking bottle sports bottle gym bottle hiking flask office bottle cold bottle travel mug</td><td style="text-align:center;color:#2980B9;font-weight:bold">🟠 MEDIUM-HIGH</td><td style="text-align:center;color:#2980B9;font-weight:bold">~50 bytes<br>Regional variants</td><td class="dodo">✅ Regional English variations<br>✅ Local market terms<br>❌ English language mattum<br>❌ Offensive terms venam<br>❌ Irrelevant regions venam</td></tr>
+<tr class="r-purple"><td class="num" style="color:#9B59B6">4</td><td class="lbl" style="color:#9B59B6">ABBREVIATIONS<br>& SHORT FORMS</td><td>Customers type panra common abbreviations. Short-a, high-value-a — limited 250-byte space-la more keyword terms fit aagum.</td><td class="ex">ss bpa mltr oz fl 304 bpa free insul vac insul dbl wall eco reuse</td><td style="text-align:center;color:#9B59B6;font-weight:bold">🟠 MEDIUM</td><td style="text-align:center;color:#9B59B6;font-weight:bold">~30 bytes<br>Short + efficient</td><td class="dodo">✅ Common product abbreviations<br>✅ Material + unit abbreviations<br>❌ Made-up abbreviations venam<br>❌ Widely used forms mattum<br>❌ Internal codes venam</td></tr>
+<tr class="r-green"><td class="num" style="color:#1E8449">5</td><td class="lbl" style="color:#1E8449">COMPLEMENTARY<br>PRODUCT TERMS</td><td>Unga product-oda commonly bought alongside products-oda keywords. Cross-category terms unga product-oda discovery search results-la significantly expand pannudu.</td><td class="ex">gym bag protein shaker workout accessories sports kit lunchbox hiking gear fitness accessories</td><td style="text-align:center;color:#1E8449;font-weight:bold">🟡 MEDIUM</td><td style="text-align:center;color:#1E8449;font-weight:bold">~50 bytes<br>Related products</td><td class="dodo">✅ Commonly paired products<br>✅ Same use-case category<br>❌ Unrelated categories venam<br>❌ Competitor products venam<br>❌ Overdo pannatha</td></tr>
+<tr class="r-gold"><td class="num" style="color:#F39C12">6</td><td class="lbl" style="color:#F39C12">LONG-TAIL<br>LEFTOVERS</td><td>Listing-la naturally fit aagaama pona long-tail keywords. Low competition, high-intent phrases — highly converting traffic drive pannudu.</td><td class="ex">best water bottle for hiking trail reusable bottle for office desk leak proof bottle for school kids insulated for cold drinks</td><td style="text-align:center;color:#F39C12;font-weight:bold">🟡 MEDIUM</td><td style="text-align:center;color:#F39C12;font-weight:bold">~60 bytes<br>Leftover long-tails</td><td class="dodo">✅ Listing-la illatha phrases<br>✅ High intent long-tails<br>✅ Specific use-case phrases<br>❌ Title phrases repeat pannatha<br>❌ Generic broad terms venam</td></tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#2980B9">📐 PRIORITY ORDER:</div><div class="f-val" style="background:#0F3460">Misspellings → Synonyms → Regional Terms → Abbreviations → Complementary Terms → Long-tail Leftovers</div></div>
+<div class="footer" style="background:#0F3460">💡 Key Rule: 250 BYTES — characters illa. Spaces = 1 byte each. Lowercase mattum. Commas venam. Quotes venam. NEVER title, bullets, or description-la irukkatha words repeat pannatha — Amazon auto-index pannudu. Repeat panna = bytes waste = potential rankings loss.</div>
+
+<!-- ═══ A+ CONTENT ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>⭐ A+ Content — Complete Deep Dive: Each Module Enna Panna Vendum</h1></div>
+<div class="sec-sub" style="background:#0F3460">A+ Content conversion rates 3–10% increase pannalaam. Brand Registry required. Unga Amazon listing-la oru mini website maari think panu.</div>
+<table>
+<thead style="background:#0F3460"><tr>
+  <th style="width:4%">MOD #</th><th style="width:9%">MODULE PERU</th><th style="width:16%">ENNA INCLUDE PANNANUM</th>
+  <th style="width:11%">KEYWORD STRATEGY</th><th style="width:9%">IMAGE GUIDE</th><th style="width:27%">CONTENT EXAMPLE</th><th style="width:24%">SEIYANUM ✅ & SEIYAKOODATHU ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange"><td class="num" style="color:#FF6B35">1</td><td class="lbl" style="color:#FF6B35">HERO BANNER<br>+ BRAND INTRO</td><td>Product-a hero-va vachu full-width header image. Short brand tagline. 1–2 sentences-la yaarnu introduce panu. First impression — visually stunning-a pannanum.</td><td style="text-align:center;color:#FF6B35;font-weight:bold">Brand Name<br>Tagline terms<br>Core product KW</td><td style="text-align:center;color:#FF6B35;font-weight:bold">Min 970x300px<br>High contrast<br>Product centred</td><td class="ex">AquaFlow — Engineered for the relentless. [Hero image: bottle against a gym backdrop with bold white tagline overlaid]</td><td class="dodo">✅ Premium lifestyle image<br>✅ Brand tagline visible<br>✅ Short, punchy copy<br>❌ Pricing or discounts venam<br>❌ Cluttered text overlay venam<br>❌ Blurry images venam</td></tr>
+<tr class="r-red"><td class="num" style="color:#E74C3C">2</td><td class="lbl" style="color:#E74C3C">KEY FEATURES<br>WITH ICONS</td><td>3–5 features-a icon + headline + 1–2 sentence explanation-la kaatu. Most-read module — highly skimmable-a pannanum. Each feature specific customer problem solve pannanum.</td><td style="text-align:center;color:#E74C3C;font-weight:bold">Attribute Keywords<br>Feature terms<br>Safety/material KWs</td><td style="text-align:center;color:#E74C3C;font-weight:bold">Square icons<br>200x200px min<br>Consistent style</td><td class="ex">Icon: Drop + "LEAK-PROOF LID" — Dual-lock mechanism prevents spills even when tossed in your bag.<br>Icon: Thermometer + "STAYS COLD 24HRS" — Vacuum insulation keeps drinks at the perfect temperature all day.</td><td class="dodo">✅ Icon + headline + 1 line<br>✅ Feature → benefit format<br>✅ Attribute KW headline-la<br>❌ 5-a vida more features venam<br>❌ Vague headlines venam<br>❌ Inconsistent icon styles venam</td></tr>
+<tr class="r-blue"><td class="num" style="color:#2980B9">3</td><td class="lbl" style="color:#2980B9">LIFESTYLE<br>IMAGES</td><td>Product-a multiple scenarios-la real use-la kaatu. Customer antha image-la themselves-a paakanum. Emotional connection thaan specs-a vida purchases more drive pannudu.</td><td style="text-align:center;color:#2980B9;font-weight:bold">Use-case Keywords<br>Audience Keywords<br>Scenario terms</td><td style="text-align:center;color:#2980B9;font-weight:bold">Min 970x600px<br>Real people/scenes<br>Natural lighting</td><td class="ex">Image 1: Gym-la person, AquaFlow bench-la weights-oda pakathula.<br>Image 2: Office desk-la professional, laptop-oda pakathula bottle.<br>Image 3: Trail-la hiker, sunrise-la oru sip edukkiraan.</td><td class="dodo">✅ Real lifestyle scenarios<br>✅ Natural, authentic feel<br>✅ Target audience visible<br>❌ Stock photo feel venam<br>❌ Overly staged shots venam<br>❌ Logo-only images venam</td></tr>
+<tr class="r-purple"><td class="num" style="color:#9B59B6">4</td><td class="lbl" style="color:#9B59B6">COMPARISON<br>CHART</td><td>Unga product variants compare panu — or unga product vs generic version. Competitors-a name pannakoodathu. Confusion reduce aagum, higher variants upsell-ku excellent.</td><td style="text-align:center;color:#9B59B6;font-weight:bold">Product variant names<br>Feature comparison terms<br>Size/spec keywords</td><td style="text-align:center;color:#9B59B6;font-weight:bold">Table format<br>Check marks<br>Clear headers</td><td class="ex">AquaFlow 500ml vs 1L vs Pro:<br>Capacity: 500ml / 1000ml / 1200ml<br>Insulation: 12hr / 24hr / 36hr<br>Lid Type: Straw / Wide / Both</td><td class="dodo">✅ Unga variants mattum<br>✅ Feature-based comparison<br>✅ Clear visual hierarchy<br>❌ Competitor brands name pannatha<br>❌ False advantages venam<br>❌ Irrelevant specs compare pannatha</td></tr>
+<tr class="r-green"><td class="num" style="color:#1E8449">5</td><td class="lbl" style="color:#1E8449">BRAND STORY<br>MODULE</td><td>Unga brand-oda origin story sollu. Ith product yen create pannanga? Enna values drive pannuthu? Unga story-la connect panra customers loyal repeat buyers aavanga.</td><td style="text-align:center;color:#1E8449;font-weight:bold">Brand values<br>Mission terms<br>Authenticity language</td><td style="text-align:center;color:#1E8449;font-weight:bold">Founder or team<br>photo 600x400px</td><td class="ex">AquaFlow was born in 2019 when our founder — an ultramarathon runner — couldn't find a bottle that kept water cold through a 6-hour race. Three years and 47 prototypes later, AquaFlow exists.</td><td class="dodo">✅ Authentic founding story<br>✅ Human, relatable voice<br>✅ Brand to product connect pannanum<br>❌ Fake stories venam<br>❌ Pricing information venam<br>❌ Too lengthy-a irukkakoodathu</td></tr>
+<tr class="r-gold"><td class="num" style="color:#F39C12">6</td><td class="lbl" style="color:#F39C12">FAQ /<br>HOW TO USE</td><td>Customers buy panra munnaadi kekka top 4–6 questions answer panu. Pre-purchase doubt and post-purchase disappointment reduce aagum. Real reviews and Q&A sections-la irundhu pull panu.</td><td style="text-align:center;color:#F39C12;font-weight:bold">Long-tail KWs<br>Question-based terms<br>Conversational phrases</td><td style="text-align:center;color:#F39C12;font-weight:bold">Clean text layout<br>Q bold, A normal<br>No image needed</td><td class="ex">Q: Is this bottle dishwasher safe?<br>A: Yes, all parts are 100% dishwasher safe on the top rack.<br>Q: Does it work with carbonated drinks?<br>A: No — designed for still water and hot beverages only.</td><td class="dodo">✅ Real customer questions<br>✅ Honest, clear answers<br>✅ Long-tail KW answers-la<br>❌ Fake positive Q&A venam<br>❌ Misleading answers venam<br>❌ Tough questions skip pannatha</td></tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#1ABC9C">📐 MODULE FLOW:</div><div class="f-val" style="background:#0F3460">Hero Banner → Key Features → Lifestyle Images → Comparison Chart → Brand Story → FAQ / How-to</div></div>
+<div class="footer" style="background:#0F3460">💡 A+ Pro Tips: Publish panra munaadi mobile-la always preview panu — 70%+ customers phone-la browse pannuvanga. Amazon A+ text-a partially index pannudu SEO-ku. Comparison chart single highest-converting module. Every 6 months updated lifestyle images-oda A+ refresh panu.</div>
+
+<!-- ═══ MASTER AVOID LIST ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>🚫 Amazon Listings — Master AVOID List (Ellaa Elements-kumaaa Applicable)</h1></div>
+<div class="sec-sub" style="background:#0F3460">Itha ignore panna listing suppression, account suspension, direct loss of conversions aagum. Itha non-negotiable-a treat panu da. 🚨</div>
+<table>
+<thead style="background:#191A2E"><tr>
+  <th style="width:10%">ELEMENT</th>
+  <th style="width:20%">ENNA AVOID PANNANUM</th>
+  <th style="width:20%">YEN AVOID PANNANUM?</th>
+  <th style="width:22%">CONSEQUENCE</th>
+  <th style="width:28%">INSTEAD ENNA SEIYANUM</th>
+</tr></thead>
+<tbody>
+<tr class="r-gray">
+  <td style="text-align:center"><span class="badge b-green">ALL ELEMENTS</span></td>
+  <td class="avoid-what">Price, discount, sale, or promotional words</td>
+  <td>Strict Amazon TOS violation da</td>
+  <td>Listing suppressed or removed immediately</td>
+  <td>Features and benefits highlight panu — value kaatu, price illa</td>
+</tr>
+<tr class="r-orange">
+  <td style="text-align:center"><span class="badge b-orange">ALL ELEMENTS</span></td>
+  <td class="avoid-what">Competitor brand names (Apple, Nike, Samsung...)</td>
+  <td>Trademark infringement — potential legal issue</td>
+  <td>Account suspension + possible legal action</td>
+  <td>Generic category terms use panu — 'premium quality' acceptable</td>
+</tr>
+<tr class="r-blue">
+  <td style="text-align:center"><span class="badge b-blue">TITLE</span></td>
+  <td class="avoid-what">Same keyword-a twice repeat pannuradhu</td>
+  <td>Keyword stuffing — Amazon each word oru thadavai mattum index pannudu</td>
+  <td>Ranking drops, listing spammy-a teriudu</td>
+  <td>Synonyms use panu — e.g. 'bottle' and 'sipper' separate terms-a</td>
+</tr>
+<tr class="r-blue">
+  <td style="text-align:center"><span class="badge b-blue">TITLE</span></td>
+  <td class="avoid-what">Special characters: !, @, #, $, %, *</td>
+  <td>Amazon policy violation</td>
+  <td>Listing not approved or suppressed</td>
+  <td>Pipe | and comma permitted — separation-ku ithay use panu</td>
+</tr>
+<tr class="r-blue">
+  <td style="text-align:center"><span class="badge b-blue">TITLE</span></td>
+  <td class="avoid-what">Subjective claims: best, #1, world's greatest</td>
+  <td>Unverifiable — Amazon factual claims mattum require pannudu</td>
+  <td>Listing flagged or removed</td>
+  <td>Proof iruntha 'award-winning' or 'customer-loved' use pannalaam</td>
+</tr>
+<tr class="r-orange">
+  <td style="text-align:center"><span class="badge b-gold">BULLET POINTS</span></td>
+  <td class="avoid-what">Shipping info, delivery time, seller contact</td>
+  <td>Strict Amazon TOS violation</td>
+  <td>Listing suppressed immediately</td>
+  <td>Product features and benefits mattum — shipping Amazon-oda responsibility</td>
+</tr>
+<tr class="r-red">
+  <td style="text-align:center"><span class="badge b-red">BULLET POINTS</span></td>
+  <td class="avoid-what">HTML tags (bold, italic, line breaks, etc.)</td>
+  <td>Bullets-la HTML render aagalla — raw code display aaguthu</td>
+  <td>Unprofessional-a teriudu, customers confuse aaguvanga</td>
+  <td>Emphasis-ku ALL CAPS use panu — plain text mattum work aaguthu</td>
+</tr>
+<tr class="r-teal">
+  <td style="text-align:center"><span class="badge b-teal">DESCRIPTION</span></td>
+  <td class="avoid-what">External website URLs or email addresses</td>
+  <td>Off-platform traffic drive pannuradhu permitted illa</td>
+  <td>Listing removed and account warned</td>
+  <td>Brand story and product info mattum — 'Visit our store' acceptable</td>
+</tr>
+<tr class="r-teal">
+  <td style="text-align:center"><span class="badge b-teal">DESCRIPTION</span></td>
+  <td class="avoid-what">Absolute claims: '100% satisfaction guaranteed'</td>
+  <td>Unverifiable — Amazon's claims policy violate pannudu</td>
+  <td>Listing flagged, potential removal</td>
+  <td>Specific promises use panu: '30-day money back', '1-year warranty'</td>
+</tr>
+<tr class="r-purple">
+  <td style="text-align:center"><span class="badge b-purple">BACKEND KW</span></td>
+  <td class="avoid-what">Title or bullet points-la already irukkara keywords</td>
+  <td>Amazon auto-index pannudu — repetition bytes waste pannudu</td>
+  <td>250-byte limit waste, important keywords drop aaguthu</td>
+  <td>New synonyms, misspellings, regional terms, abbreviations use panu</td>
+</tr>
+<tr class="r-purple">
+  <td style="text-align:center"><span class="badge b-purple">BACKEND KW</span></td>
+  <td class="avoid-what">Unga own brand name</td>
+  <td>Amazon automatically unga brand name index pannudu</td>
+  <td>Precious backend keyword space waste aaguthu</td>
+  <td>Competitor generic terms and alternate spellings use panu — reach expand aagum</td>
+</tr>
+<tr class="r-gold">
+  <td style="text-align:center"><span class="badge b-gold">A+ CONTENT</span></td>
+  <td class="avoid-what">Pricing, discounts, or promotional text</td>
+  <td>A+ rules — product/brand information mattum permit pannudu</td>
+  <td>A+ submission Amazon reject pannudu</td>
+  <td>Product storytelling, features, lifestyle use-cases — ithay use panu</td>
+</tr>
+<tr class="r-gray">
+  <td style="text-align:center"><span class="badge b-green">ALL ELEMENTS</span></td>
+  <td class="avoid-what">Inaccurate or false product claims</td>
+  <td>Returns, negative reviews, customer complaints increase aagum</td>
+  <td>Account health drops, risk of suspension</td>
+  <td>Verify panna mudiyara claims mattum ezhuthu — honest descriptions best perform pannudu</td>
+</tr>
+</tbody></table>
+<div class="footer" style="background:#0F3460">🚨 Remember: Amazon algorithm-ayum satisfy pannanum, customer experience-ayum satisfy pannanum. Consistently Amazon's policies follow panna stronger organic rankings and long-term account health kedaikkum da.</div>
+
+</div></body></html>
